@@ -27,23 +27,24 @@ Designed as an Information Systems (ERP specialization) portfolio project for IT
    git clone [https://github.com/AMAZINGDGM/deltahr-lite-erp.git](https://github.com/AMAZINGDGM/deltahr-lite-erp.git)
    cd deltahr-lite-erp
    npm install
-Configure environment variables (.env.local)
+   ```
 
-Code snippet
-NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+2. **Configure environment variables** (`.env.local`)
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+   ```
 
-Database & Auth
-Run supabase/schema.sql in the Supabase SQL Editor.
-Create test accounts (employee@deltahr.demo, manager@deltahr.demo, hr@deltahr.demo) in Authentication → Users and assign their roles in public.profiles.
+3. **Database & Auth**
+   - Run `supabase/schema.sql` in the Supabase SQL Editor.
+   - Create test accounts (`employee@deltahr.demo`, `manager@deltahr.demo`, `hr@deltahr.demo`) in **Authentication → Users** and assign their roles in `public.profiles`.
 
-Run locally
-Bash
-npm run dev
+4. **Run locally**
+   ```bash
+   npm run dev
+   ```
 
-Security Notes
-Uses strict PostgreSQL Row Level Security (RLS) backed by public.current_user_role().
-
-Never exposes service_role keys to the client; only NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (stored as Config in Vercel).
-
-Real Supabase Auth sessions (isDemo: false) are strictly separated from Quick Demo Access (isDemo: true).
+#### Security Notes
+- Uses strict PostgreSQL Row Level Security (RLS) backed by `public.current_user_role()`.
+- Never exposes `service_role` keys to the client; only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (stored as **Config** in Vercel).
+- Real Supabase Auth sessions (`isDemo: false`) are strictly separated from Quick Demo Access (`isDemo: true`).
